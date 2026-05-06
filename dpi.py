@@ -7,7 +7,7 @@ import re
 
 # ─── Configuration ───────────────────────────────────────
 BLOCKED_DOMAINS = ["youtube", "facebook", "tiktok"]
-BLOCKED_IPS     = []  # Add IPs to block e.g. ["192.168.1.50"]
+BLOCKED_IPS = ["192.168.1.101"]  # Facebook ka IP block  # Add IPs to block e.g. ["192.168.1.50"]
 
 # ─── App Detection ───────────────────────────────────────
 def detect_app(domain):
@@ -42,7 +42,8 @@ def extract_sni(payload):
             offset += 4
             if ext_type == 0x0000:
                 sni_len = int.from_bytes(data[offset+3:offset+5], 'big')
-                return data[offset+5:offset+5+sni_len].decode('utf-8', errors='ignore')
+                sni = data[offset+5:offset+5+sni_len].decode('utf-8', errors='ignore')
+                return sni if sni else None
             offset += ext_data_len
     except:
         pass
